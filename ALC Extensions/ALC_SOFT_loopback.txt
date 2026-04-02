@@ -56,7 +56,7 @@ Issues
 
 New Procedures and Functions
 
-    ALCdevice* alcLoopbackOpenDeviceSOFT(ALCdevice *device);
+    ALCdevice* alcLoopbackOpenDeviceSOFT(const ALCchar *deviceName);
 
     ALCboolean alcIsRenderFormatSupportedSOFT(ALCdevice *device,
                                               ALCsizei frequency,

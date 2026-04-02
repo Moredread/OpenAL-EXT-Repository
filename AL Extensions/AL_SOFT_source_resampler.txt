@@ -48,7 +48,7 @@ Issues
        The name of each resampler can be queried using the alGetStringiSOFT
        function with AL_RESAMPLER_NAME_SOFT and a valid resampler index. The
        strings returned are displayable UTF-8 encoded names.
-       
+
        Note that it is strongly encouraged for implementors that there be a
        general progression of resampler quality with index. That is, indices
        closer to 0 should be of lower quality, and the higher index values

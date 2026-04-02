@@ -54,11 +54,9 @@ Issues
        correction gives full control to the application to do what it wants
        without OpenAL in the way.
 
-       This extension applies a gain correction of 1/num_channels when down-
-       mixing a panned multi-channel source. For input sounds that don't clip,
-       this ensures no clipping when the source is panned. Be aware that the
-       number of channels excludes LFE input since it's sent separately to LFE
-       output, i.e. it's not included in the down-mix.
+       This extension does not apply gain correction when down-mixing a panned
+       multi-channel source. This allows applications better control over how
+       (if at all) to attenuate when channels mix together.
 
     Q: What happens to a mono source that is played without spatizalization?
     A: A mono source without spatialization will not have distance or cone
@@ -91,8 +89,8 @@ Additions to Specification
     AL_FALSE, AL_TRUE, and AL_AUTO_SOFT. When set to AL_FALSE, spatialization
     features are never applied to the source. When set to AL_TRUE, they are
     always applied. When set to AL_AUTO_SOFT, they are applied if playing a
-    buffer with one channel, and not if the buffer has more than one channel.
-    The default is AL_AUTO_SOFT.
+    mono buffer format, and not if the buffer has more than one channel. The
+    default is AL_AUTO_SOFT.
 
     When spatialization features are applied on a source playing a non-mono
     buffer, if the source occupies the same 3D position as the listener the
@@ -104,12 +102,10 @@ Additions to Specification
     If the source does not occupy the same 3D position as the listener, the
     proper panning direction is calculated and all channels of the buffer will
     be panned to that direction (effectively down-mixing the buffer to mono
-    dynamically). The buffer's channels will also receive a gain correction of
-    1/num_channels when panned, to preserve peak amplitude of the mixed
-    channels. An exception is the LFE channel in buffer formats that include
-    one. The LFE channel may be sent to the LFE output as normal and not be
-    part of the panned mix, however it is still attenuated according to the
-    source distance and cone.
+    dynamically). An exception is the LFE channel in buffer formats that
+    include one. The LFE channel may be sent to the LFE output as normal and
+    not be part of the panned mix, however it is still attenuated according to
+    the source distance and cone.
 
 Errors
 

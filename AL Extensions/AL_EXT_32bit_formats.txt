@@ -1,0 +1,113 @@
+Name
+
+    AL_EXT_32bit_formats
+
+Contributors
+
+    Chris Robinson
+
+Contact
+
+    Chris Robinson (chris.kcat 'at' gmail.com)
+
+Status
+
+    In progress
+
+Dependencies
+
+    This extension is for OpenAL 1.1.
+    This extension interacts with AL_EXT_FLOAT32.
+    This extension interacts with AL_EXT_MCFORMATS.
+    This extension interacts with AL_EXT_BFORMAT.
+    This extension interacts with AL_SOFT_UHJ.
+
+Overview
+
+    This extension adds support for and clarifies 32-bit integer and float
+    formats. There hasn't been a proper extension for 32-bit integer mono and
+    stereo formats, and the 32-bit formats in AL_EXT_MCFORMATS have been
+    confused for 32-bit float when they may have been intended as 32-bit
+    integer (leaving one or the other unavailable for multi-channel formats).
+    Some formats also don't have 32-bit integer versions, which can use them.
+    This gives clear access to 32-bit integer and/or float formats depending
+    on what the implementation supports, without requiring implementations to
+    break compatibility with how they've implemented existing formats that
+    apps may rely on.
+
+Issues
+
+    Q: 32-bit integer mono and stereo format enums have existing values,
+       0x1202 (AL_FORMAT_MONO32) and 0x1203 (AL_FORMAT_STEREO32), that don't
+       seem to have gotten caught in confusion. Should they be reused here?
+    A: As a precaution, no. Some apps use the presence of the 32-bit integer
+       mono and stereo formats to detect if the multi-channel 32-bit formats
+       are integer or float. Such apps may use alGetEnumValue with the
+       stringified enum name, but in case some apps test by using the enum
+       values directly, it's best to use new values to avoid potential
+       conflicts.
+
+New Procedures and Functions
+
+    None.
+
+New Tokens
+
+    Accepted by the <format> parameter of alBufferData:
+
+        AL_FORMAT_MONO_I32                       0x19DB
+        AL_FORMAT_STEREO_I32                     0x19DC
+
+    Accepted by the <format> parameter of alBufferData if AL_EXT_MCFORMATS is
+    also supported:
+
+        AL_FORMAT_REAR_I32                       0x19DD
+        AL_FORMAT_QUAD_I32                       0x19DF
+        AL_FORMAT_51CHN_I32                      0x19E1
+        AL_FORMAT_61CHN_I32                      0x19E3
+        AL_FORMAT_71CHN_I32                      0x19E5
+
+    Accepted by the <format> parameter of alBufferData if AL_EXT_MCFORMATS and
+    AL_EXT_FLOAT32 are also supported:
+
+        AL_FORMAT_REAR_FLOAT32                   0x19DE
+        AL_FORMAT_QUAD_FLOAT32                   0x19E0
+        AL_FORMAT_51CHN_FLOAT32                  0x19E2
+        AL_FORMAT_61CHN_FLOAT32                  0x19E4
+        AL_FORMAT_71CHN_FLOAT32                  0x19E6
+
+    Accepted by the <format> parameter of alBufferData if AL_EXT_BFORMAT is
+    also supported:
+
+        AL_FORMAT_BFORMAT2D_I32                  0x19E7
+        AL_FORMAT_BFORMAT3D_I32                  0x19E8
+
+    Accepted by the <format> parameter of alBufferData if AL_SOFT_UHJ is also
+    supported:
+
+        AL_FORMAT_UHJ2CHN_I32_SOFT               0x19E9
+        AL_FORMAT_UHJ3CHN_I32_SOFT               0x19EA
+        AL_FORMAT_UHJ4CHN_I32_SOFT               0x19EB
+
+Additions to Specification
+
+    32-bit Buffer Formats
+
+    The formats AL_FORMAT_MONO_I32, AL_FORMAT_STEREO_I32, AL_FORMAT_REAR_I32,
+    AL_FORMAT_QUAD_I32, AL_FORMAT_51CHN_I32, AL_FORMAT_61CHN_I32,
+    AL_FORMAT_71CHN_I32, AL_FORMAT_REAR_FLOAT32, AL_FORMAT_QUAD_FLOAT32,
+    AL_FORMAT_51CHN_FLOAT32, AL_FORMAT_61CHN_FLOAT32, AL_FORMAT_71CHN_FLOAT32,
+    AL_FORMAT_BFORMAT2D_I32, AL_FORMAT_BFORMAT3D_I32,
+    AL_FORMAT_UHJ2CHN_I32_SOFT, AL_FORMAT_UHJ3CHN_I32_SOFT, and
+    AL_FORMAT_UHJ4CHN_I32_SOFT may be used for buffering data to functions
+    like alBufferData.
+
+    32-bit integer data is expressed as a signed value over the range
+    -2147483648 to 2147483647, 0 being an audio output level of zero. Byte
+    order for 32-bit values is determined by the native format of the CPU.
+
+    32-bit float data is expressed as a signed value with the normalized range
+    -1.0 to +1.0, 0.0 being an audio output level of zero. Byte order for 32-
+    bit values is determined by the native format of the CPU.
+
+Errors
